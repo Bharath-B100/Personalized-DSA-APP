@@ -59,14 +59,14 @@ export const TopicDetailsPage = () => {
   if (!topic) return <div style={{ padding: '2rem', color: 'var(--text-muted)' }}>Topic not found.</div>;
 
   const isCompleted = progress?.completedTopics?.some(tid => tid.toString() === id);
-  const phaseColor = { Beginner: '#10b981', Intermediate: '#f59e0b', Advanced: '#ef4444' }[topic.phase] || '#6366f1';
+  const phaseColor = { Beginner: '#34d399', Intermediate: '#f59e0b', Advanced: '#fb7185' }[topic.phase] || 'var(--primary-color)';
   const criticalityMap = { Highest: '🔥 Must Know', High: '⚡ Very Important', Medium: '📘 Important', Low: '📎 Good to Know' };
 
   return (
     <div className="animate-fade-in" style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
 
       {/* Header */}
-      <Card style={{ padding: '1.75rem', background: 'linear-gradient(135deg, rgba(99,102,241,0.1), rgba(6,182,212,0.05))' }}>
+      <Card style={{ padding: '1.75rem', background: 'linear-gradient(135deg, rgba(45,212,191,0.1), rgba(56,189,248,0.05))' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '0.75rem', flexWrap: 'wrap' }}>

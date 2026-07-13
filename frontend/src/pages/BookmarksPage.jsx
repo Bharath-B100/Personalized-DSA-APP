@@ -41,19 +41,19 @@ export const BookmarksPage = () => {
 
       <div>
         <h1 style={{ fontSize: '1.8rem', fontWeight: 800, marginBottom: '0.25rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <Bookmark size={26} color="#6366f1" fill="#6366f1" />
+          <Bookmark size={26} color="var(--primary-color)" fill="var(--primary-color)" />
           <span className="text-gradient">Bookmarks</span>
         </h1>
         <p style={{ color: 'var(--text-secondary)' }}>Problems you've saved for later review. ({bookmarks.length} total)</p>
       </div>
 
       {/* Filter Tabs */}
-      <div style={{ display: 'flex', gap: '0.5rem' }}>
+      <div className="scroll-x">
         {['All', 'Easy', 'Medium', 'Hard'].map(f => (
           <button key={f} onClick={() => setFilter(f)}
-            style={{ padding: '0.4rem 1rem', borderRadius: '99px', border: 'none', cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem', transition: 'all 0.2s',
+            style={{ padding: '0.4rem 1.1rem', borderRadius: '99px', border: '1px solid var(--border-color)', cursor: 'pointer', fontWeight: 600, fontSize: '0.85rem', whiteSpace: 'nowrap', transition: 'all 0.2s', flexShrink: 0,
               background: filter === f ? 'var(--primary-color)' : 'rgba(255,255,255,0.06)',
-              color: filter === f ? 'white' : 'var(--text-secondary)' }}>
+              color: filter === f ? 'var(--primary-contrast)' : 'var(--text-secondary)' }}>
             {f}
           </button>
         ))}
@@ -76,13 +76,13 @@ export const BookmarksPage = () => {
             if (!p) return null;
             const diffClass = { Easy: 'badge-easy', Medium: 'badge-medium', Hard: 'badge-hard' }[p.difficulty];
             return (
-              <Card key={bm._id} style={{ padding: '1rem 1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', transition: 'all 0.2s' }}
-                onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(99,102,241,0.4)'}
+              <Card key={bm._id} style={{ padding: '1rem 1.25rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', cursor: 'pointer', transition: 'all 0.2s' }}
+                onMouseEnter={e => e.currentTarget.style.borderColor = 'rgba(45,212,191,0.45)'}
                 onMouseLeave={e => e.currentTarget.style.borderColor = 'var(--border-color)'}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: 1 }} onClick={() => navigate(`/problem/${p._id}`)}>
-                  <div style={{ width: 40, height: 40, borderRadius: '10px', background: 'rgba(99,102,241,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <Code2 size={20} color="#818cf8" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', flex: 1, minWidth: 0 }} onClick={() => navigate(`/problem/${p._id}`)}>
+                  <div style={{ width: 40, height: 40, borderRadius: '10px', flexShrink: 0, background: 'rgba(45,212,191,0.15)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <Code2 size={20} color="var(--primary-color)" />
                   </div>
                   <div>
                     <div style={{ fontWeight: 600 }}>{p.title}</div>

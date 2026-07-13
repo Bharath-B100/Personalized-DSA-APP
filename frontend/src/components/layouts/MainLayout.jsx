@@ -1,15 +1,29 @@
-import React from 'react';
-import { Outlet } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar';
 import { TopHeader } from './TopHeader';
 
 export const MainLayout = () => {
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const location = useLocation();
+
+  // Close the drawer whenever the route changes
+  React.useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
   return (
-    <div style={{ display: 'flex', height: '100%', backgroundColor: 'var(--bg-color)', overflow: 'hidden' }}>
-      <Sidebar />
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minHeight: 0, overflow: 'hidden' }}>
-        <TopHeader />
-        <main className="animate-fade-in" style={{ flex: 1, padding: '0 1rem 1rem 0', overflowY: 'auto', minHeight: 0 }}>
+    <div className="app-shell">
+      <Sidebar open={mobileOpen} onClose={() => setMobileOpen(false)} />
+      <div
+        className={`sidebar-backdrop ${mobileOpen ? 'show' : ''}`}
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      />
+
+      <div className="app-main-col">
+        <TopHeader onMenuClick={() => setMobileOpen((v) => !v)} />
+        <main className="app-content animate-fade-in">
           <Outlet />
         </main>
       </div>

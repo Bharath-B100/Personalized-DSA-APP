@@ -80,7 +80,7 @@ export const QuestsPage = () => {
               {active.map(q => {
                 const pct = Math.min(100, Math.round((q.currentAmount / q.targetAmount) * 100));
                 return (
-                  <Card key={q._id} style={{ padding: '1.25rem', marginBottom: '0.75rem', border: '1px solid rgba(99,102,241,0.2)' }}>
+                  <Card key={q._id} style={{ padding: '1.25rem', marginBottom: '0.75rem', border: '1px solid rgba(45,212,191,0.25)' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
                       <div>
                         <div style={{ fontWeight: 700, marginBottom: '0.2rem' }}>{q.title}</div>

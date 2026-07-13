@@ -95,10 +95,10 @@ export const ProblemSolverPage = () => {
   const visibleTestCases = (problem.testCases || []).filter(tc => !tc.isHidden);
 
   return (
-    <div style={{ display: 'flex', height: '86vh', gap: '1rem', marginTop: '-0.5rem' }}>
+    <div className="split-view">
 
       {/* ── LEFT: Problem Description ──────────────────────────── */}
-      <div className="glass-panel" style={{ flex: '1 1 42%', display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+      <div className="glass-panel split-pane-left" style={{ display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
         {/* Header */}
         <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <button onClick={() => navigate(-1)}
@@ -106,7 +106,7 @@ export const ProblemSolverPage = () => {
             <ChevronLeft size={18} /> Back
           </button>
           <button onClick={handleBookmark}
-            style={{ background: bookmarked ? 'rgba(99,102,241,0.15)' : 'none', border: 'none', cursor: 'pointer', color: bookmarked ? '#818cf8' : 'var(--text-secondary)', padding: '0.4rem 0.8rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, fontSize: '0.85rem', transition: 'all 0.2s' }}>
+            style={{ background: bookmarked ? 'rgba(45,212,191,0.15)' : 'none', border: 'none', cursor: 'pointer', color: bookmarked ? 'var(--primary-color)' : 'var(--text-secondary)', padding: '0.4rem 0.8rem', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, fontSize: '0.85rem', transition: 'all 0.2s' }}>
             {bookmarked ? <BookmarkCheck size={18} /> : <Bookmark size={18} />}
             {bookmarked ? 'Saved' : 'Save'}
           </button>
@@ -153,10 +153,10 @@ export const ProblemSolverPage = () => {
       </div>
 
       {/* ── RIGHT: Editor + Console ─────────────────────────────── */}
-      <div style={{ flex: '1 1 58%', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+      <div className="split-pane-right">
 
         {/* Editor Panel */}
-        <div className="glass-panel" style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
+        <div className="glass-panel editor-shell" style={{ flex: 1, display: 'flex', flexDirection: 'column', overflow: 'hidden' }}>
           <div style={{ padding: '0.6rem 1rem', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#10b981' }} />
@@ -168,10 +168,9 @@ export const ProblemSolverPage = () => {
                 <RefreshCw size={14} /> Reset
               </button>
               <Button onClick={handleSubmit} disabled={executing}
-                style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.4rem 1rem', fontSize: '0.88rem',
-                  background: executing ? 'rgba(99,102,241,0.4)' : 'linear-gradient(135deg, #6366f1, #4f46e5)' }}>
+                style={{ padding: '0.4rem 1rem', fontSize: '0.88rem' }}>
                 {executing ? <><RefreshCw size={15} style={{ animation: 'spin 1s linear infinite' }} /> Running...</>
-                           : <><Play size={15} fill="white" /> Run & Submit</>}
+                           : <><Play size={15} fill="currentColor" /> Run & Submit</>}
               </Button>
             </div>
           </div>

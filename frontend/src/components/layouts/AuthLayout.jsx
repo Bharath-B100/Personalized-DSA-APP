@@ -3,8 +3,8 @@ import { Outlet } from 'react-router-dom';
 
 export const AuthLayout = () => {
   return (
-    <div className="flex-center" style={{ height: '100%', width: '100%', background: 'radial-gradient(circle at center, #1e293b 0%, #0f172a 100%)' }}>
-      <div style={{ width: '100%', maxWidth: '400px', padding: '1rem' }}>
+    <div className="flex-center" style={{ minHeight: '100vh', width: '100%', padding: '1.5rem' }}>
+      <div style={{ width: '100%', maxWidth: '420px' }}>
         <Outlet />
       </div>
     </div>

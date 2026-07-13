@@ -57,10 +57,10 @@ export const Dashboard = () => {
       {/* ── Stats Row ───────────────────────────────────── */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1rem' }}>
         {/* Level + XP */}
-        <Card style={{ padding: '1.2rem', background: 'linear-gradient(135deg, rgba(99,102,241,0.15), rgba(6,182,212,0.08))' }}>
+        <Card style={{ padding: '1.2rem', background: 'linear-gradient(135deg, rgba(45,212,191,0.15), rgba(56,189,248,0.08))' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.75rem' }}>
-            <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'linear-gradient(135deg,#6366f1,#06b6d4)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <Star size={20} fill="white" color="white" />
+            <div style={{ width: 40, height: 40, borderRadius: '50%', background: 'linear-gradient(135deg, var(--primary-color), var(--accent-color))', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <Star size={20} fill="var(--primary-contrast)" color="var(--primary-contrast)" />
             </div>
             <div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Level</div>
@@ -107,7 +107,7 @@ export const Dashboard = () => {
       </div>
 
       {/* ── Main Content ─────────────────────────────────── */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+      <div className="grid-responsive-2">
 
         {/* Up Next */}
         <Card style={{ padding: '1.5rem' }}>
@@ -117,7 +117,7 @@ export const Dashboard = () => {
           {nextTopic ? (
             <>
               <div style={{ marginBottom: '0.5rem' }}>
-                <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '99px', background: 'rgba(99,102,241,0.15)', color: '#818cf8', fontWeight: 600 }}>
+                <span style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem', borderRadius: '99px', background: 'rgba(45,212,191,0.15)', color: 'var(--primary-color)', fontWeight: 600 }}>
                   {nextTopic.phase}
                 </span>
               </div>
@@ -178,8 +178,8 @@ export const Dashboard = () => {
           ].map(item => (
             <button key={item.path} onClick={() => navigate(item.path)}
               style={{ padding: '0.85rem', background: 'rgba(255,255,255,0.04)', border: '1px solid var(--border-color)', borderRadius: 'var(--radius-md)', cursor: 'pointer', color: 'var(--text-primary)', fontWeight: 600, fontSize: '0.9rem', transition: 'all 0.2s', textAlign: 'center' }}
-              onMouseEnter={e => e.target.style.background = 'rgba(99,102,241,0.1)'}
-              onMouseLeave={e => e.target.style.background = 'rgba(255,255,255,0.04)'}
+              onMouseEnter={e => e.currentTarget.style.background = 'rgba(45,212,191,0.12)'}
+              onMouseLeave={e => e.currentTarget.style.background = 'rgba(255,255,255,0.04)'}
             >
               <div style={{ fontSize: '1.5rem', marginBottom: '0.3rem' }}>{item.icon}</div>
               {item.label}

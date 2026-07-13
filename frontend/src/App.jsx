@@ -29,9 +29,9 @@ function App() {
       <Toaster
         position="top-right"
         toastOptions={{
-          style: { background: '#1e293b', color: '#f1f5f9', border: '1px solid rgba(255,255,255,0.1)' },
-          success: { iconTheme: { primary: '#10b981', secondary: '#f1f5f9' } },
-          error:   { iconTheme: { primary: '#ef4444', secondary: '#f1f5f9' } },
+          style: { background: '#10162a', color: '#eaf0ff', border: '1px solid rgba(148,163,220,0.24)', borderRadius: '12px' },
+          success: { iconTheme: { primary: '#34d399', secondary: '#04140d' } },
+          error:   { iconTheme: { primary: '#fb7185', secondary: '#fff' } },
         }}
       />
       <Routes>
